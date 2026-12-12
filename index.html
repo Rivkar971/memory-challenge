@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Challenge - משחק זיכרון</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+    <!-- אלמנטים גרפיים ברקע בהשראת האיור -->
+    <div class="bg-decor" aria-hidden="true">
+        <div class="top-ribbon"></div>
+
+        <!-- ענן קווי מינימליסטי בטורקיז -->
+        <svg class="decor-cloud" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 38H88C88 26 98 17 110 17C119 17 127 22 131 30C134 27 139 25 144 25C153 25 160 31 162 39C165 37 169 36 173 36C181 36 188 42 189 49H224" stroke="#12acc4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="22" y1="49" x2="108" y2="49" stroke="#12acc4" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="198" y1="38" x2="218" y2="38" stroke="#12acc4" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="234" y1="49" x2="246" y2="49" stroke="#12acc4" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- פסי תכלת אלכסוניים בתחתית -->
+        <div class="bottom-stripes">
+            <div class="stripe"></div>
+            <div class="stripe"></div>
+        </div>
+    </div>
+
+    <main class="app-container">
+        <!-- ===================== מסך פתיחה ===================== -->
+        <section id="start-screen" class="screen start-screen">
+            <div class="start-card">
+                <!-- סמל שמש פסים וניצוצות -->
+                <div class="sun-emblem" aria-hidden="true">
+                    <svg class="sun-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="sunStripes" width="8" height="8" patternTransform="rotate(-38)" patternUnits="userSpaceOnUse">
+                                <line x1="0" y1="0" x2="0" y2="8" stroke="#f7d547" stroke-width="4.2"/>
+                            </pattern>
+                        </defs>
+                        <!-- עיגול פסים מרכזי -->
+                        <circle cx="90" cy="90" r="46" fill="url(#sunStripes)"/>
+                        <!-- טבעות מקוטעות -->
+                        <circle cx="90" cy="90" r="58" stroke="#f7d547" stroke-width="2.5" stroke-dasharray="48 16 24 14" stroke-linecap="round"/>
+                        <circle cx="90" cy="90" r="70" stroke="#f7d547" stroke-width="2.2" stroke-dasharray="32 22 65 18" stroke-linecap="round"/>
+                        <!-- ניצוצות -->
+                        <path d="M24 94L27 101L34 104L27 107L24 114L21 107L14 104L21 101L24 94Z" stroke="#f7d547" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M148 54L150.5 60L156.5 62.5L150.5 65L148 71L145.5 65L139.5 62.5L145.5 60L148 54Z" stroke="#f7d547" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M112 154L114.5 160L120.5 162.5L114.5 165L112 171L109.5 165L103.5 162.5L109.5 160L112 154Z" stroke="#f7d547" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M126 16L127.8 20.2L132 22L127.8 23.8L126 28L124.2 23.8L120 22L124.2 20.2L126 16Z" stroke="#f7d547" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="sun-icon">🃏</span>
+                </div>
+
+                <h1 class="game-title" dir="ltr">
+                    <span class="title-turquoise">Memory</span>
+                    <span class="title-coral">Challenge</span>
+                </h1>
+
+                <p class="game-description">
+                    הפכו שני קלפים בכל תור ומצאו את כל הזוגות הזהים
+                    בכמה שפחות מהלכים ובזמן הקצר ביותר.
+                </p>
+
+                <div class="difficulty-section">
+                    <h2 class="section-label">בחירת רמת קושי</h2>
+                    <div class="difficulty-options" role="group" aria-label="בחירת רמת קושי">
+                        <button type="button" class="difficulty-btn active" data-difficulty="easy">
+                            <span class="diff-name">Easy</span>
+                            <span class="diff-info">3×4 • 6 זוגות</span>
+                        </button>
+                        <button type="button" class="difficulty-btn" data-difficulty="medium">
+                            <span class="diff-name">Medium</span>
+                            <span class="diff-info">4×4 • 8 זוגות</span>
+                        </button>
+                        <button type="button" class="difficulty-btn" data-difficulty="hard">
+                            <span class="diff-name">Hard</span>
+                            <span class="diff-info">5×4 • 10 זוגות</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!--
+                אופציונלי (בונוס 4 - קטגוריות): הסירי את ההערה אם תבחרי לממש
+                <div class="category-section">
+                    <h2 class="section-label">קטגוריית קלפים</h2>
+                    <div class="category-options">
+                        <button type="button" class="category-btn active" data-category="animals">🐶 חיות</button>
+                        <button type="button" class="category-btn" data-category="food">🍎 אוכל</button>
+                        <button type="button" class="category-btn" data-category="vehicles">🚗 תחבורה</button>
+                        <button type="button" class="category-btn" data-category="objects">🎸 חפצים</button>
+                    </div>
+                </div>
+                -->
+
+                <button type="button" id="start-btn" class="btn btn-primary btn-large">
+                    Start Game
+                </button>
+
+                <!--
+                אופציונלי (בונוס 3 - היסטוריית תוצאות): הסירי את ההערה אם תבחרי לממש
+                <div id="history-section" class="history-section hidden">
+                    <h2 class="section-label">5 התוצאות האחרונות</h2>
+                    <ul id="history-list" class="history-list"></ul>
+                </div>
+                -->
+            </div>
+        </section>
+
+        <!-- ===================== מסך המשחק ===================== -->
+        <section id="game-screen" class="screen game-screen hidden">
+            <header class="game-header">
+                <div class="header-top">
+                    <h1 class="game-title-small" dir="ltr">
+                        <span class="title-turquoise">Memory</span>
+                        <span class="title-coral">Challenge</span>
+                    </h1>
+                    <div class="header-actions">
+                        <!-- אופציונלי (בונוס 6 - כפתור רמז):
+                        <button type="button" id="hint-btn" class="btn btn-sun">💡 Hint</button>
+                        -->
+                        <button type="button" id="restart-btn" class="btn btn-secondary">Restart</button>
+                        <button type="button" id="back-to-start-btn" class="btn btn-outline">חזרה למסך הפתיחה</button>
+                    </div>
+                </div>
+
+                <div class="stats-bar" aria-live="polite">
+                    <div class="stat-item stat-turquoise">
+                        <span class="stat-label">Moves</span>
+                        <span id="moves-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item stat-coral">
+                        <span class="stat-label">Pairs</span>
+                        <span class="stat-value">
+                            <span id="total-pairs">0</span> / <span id="matched-pairs">0</span>
+                        </span>
+                    </div>
+                    <div class="stat-item stat-sun">
+                        <span class="stat-label">Time</span>
+                        <span id="timer-display" class="stat-value" dir="ltr">00:00</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- לוח הקלפים: ריק בכוונה! הקלפים נוצרים דינמית מתוך script.js -->
+            <div id="game-board" class="game-board easy" aria-label="לוח קלפים"></div>
+        </section>
+
+        <!-- ===================== מסך סיום ===================== -->
+        <section id="end-screen" class="screen end-screen hidden">
+            <div class="end-card">
+                <div class="end-badge" aria-hidden="true">🏆</div>
+                <h2 id="end-message" class="end-title">כל הכבוד! מצאת את כל הזוגות!</h2>
+                <p class="end-subtitle">השלמת את האתגר בהצלחה</p>
+
+                <!-- אופציונלי (בונוס 2 - שבירת שיא):
+                <div id="new-record-badge" class="new-record-badge hidden">✦ שיא חדש! ✦</div>
+                -->
+
+                <div class="end-stats">
+                    <div class="end-stat-box stat-turquoise">
+                        <span class="end-stat-label">זמן כולל</span>
+                        <span id="final-time" class="end-stat-value" dir="ltr">00:00</span>
+                    </div>
+                    <div class="end-stat-box stat-coral">
+                        <span class="end-stat-label">מספר מהלכים</span>
+                        <span id="final-moves" class="end-stat-value">0</span>
+                    </div>
+                    <!-- אופציונלי (בונוס 1 - ניקוד סופי):
+                    <div class="end-stat-box stat-sun">
+                        <span class="end-stat-label">ניקוד</span>
+                        <span id="final-score" class="end-stat-value">0</span>
+                    </div>
+                    -->
+                </div>
+
+                <div class="end-actions">
+                    <button type="button" id="play-again-btn" class="btn btn-primary btn-large">
+                        Play Again
+                    </button>
+                    <button type="button" id="end-back-to-start-btn" class="btn btn-outline">
+                        חזרה למסך הפתיחה
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="project.js"></script>
+</body>
+</html>
