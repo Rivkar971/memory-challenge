@@ -141,7 +141,7 @@ function startGame(){
     flippedCards = [];
     cardsInGame = [];
     isBoardLocked = false;
-    updateMoves()
+    moveDOM.textContent = moves
     matchedPairsDOM.textContent = matchedPairs
     OpenScreen.classList.add("hidden")
     gameScreen.classList.remove("hidden")
