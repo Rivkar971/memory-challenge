@@ -166,7 +166,7 @@ function handleCardClick(card) {
         clickCard.isFlipped = true
         flippedCards.push(clickCard)
         card.classList.add("flipped")
-        if(moves===0)
+        if(timer==null)
             startTimer()
     }
     if(flippedCards.length===2)
