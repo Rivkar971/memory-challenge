@@ -80,7 +80,7 @@ let totalpairs = document.querySelector("#total-pairs")
 let timeElapsedDOM = document.querySelector("#timer-display")
 let cardsInGame = [];
 let flippedCards = [];
-let moves = -1;
+let moves = 0;
 let matchedPairs = 0;
 let timeElapsed = 0;
 let timer = null;
@@ -135,12 +135,14 @@ function renderCards() {
 }
 function startGame(){
     stopTimer()
-    moves = -1;
+    moves = 0;
     matchedPairs = 0;
     timeElapsed = 0;
     flippedCards = [];
     cardsInGame = [];
     isBoardLocked = false;
+    updateMoves()
+    matchedPairsDOM.textContent = matchedPairs
     OpenScreen.classList.add("hidden")
     gameScreen.classList.remove("hidden")
     endScreen.classList.add("hidden")
@@ -153,7 +155,6 @@ function startGame(){
     gameBoard.classList.add(isActive)
     gameStarted = true
     totalpairs.textContent = NumOfCards
-    updateStats()
 }
 btnStart.addEventListener("click",()=>{
     startGame();
@@ -168,6 +169,7 @@ function handleCardClick(card) {
         card.classList.add("flipped")
         if(timer==null)
             startTimer()
+
     }
     if(flippedCards.length===2)
         checkMatch(card);
