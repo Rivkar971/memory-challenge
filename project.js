@@ -143,6 +143,7 @@ function startGame(){
     isBoardLocked = false;
     OpenScreen.classList.add("hidden")
     gameScreen.classList.remove("hidden")
+    endScreen.classList.add("hidden")
     createCards()
     shuffleCards()
     renderCards()
