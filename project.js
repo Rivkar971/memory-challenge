@@ -155,6 +155,7 @@ function startGame(){
     gameBoard.classList.add(isActive)
     gameStarted = true
     totalpairs.textContent = NumOfCards
+    timeElapsedDOM.textContent = "00:00";
 }
 btnStart.addEventListener("click",()=>{
     startGame();
