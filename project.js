@@ -231,6 +231,7 @@ function startTimer() {
 }
 function stopTimer() {
     clearInterval(timer)
+    timer=null
 }
 
 function finishGame() {
