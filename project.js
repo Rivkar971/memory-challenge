@@ -153,7 +153,6 @@ function startGame(){
     gameBoard.classList.add(isActive)
     gameStarted = true
     totalpairs.textContent = NumOfCards
-    startTimer()
     updateStats()
 }
 btnStart.addEventListener("click",()=>{
